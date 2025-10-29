@@ -1,0 +1,201 @@
+/* === GLOBAL === */
+:root {
+  --accent: #00b4d8;
+  --accent-hover: #48cae4;
+  --bg1: #0f172a;
+  --bg2: #1e293b;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  color: var(--text-main);
+  font-family: "Inter", "Segoe UI", Tahoma, sans-serif;
+  min-height: 100vh;
+}
+
+/* === APP CONTAINER === */
+.app {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #0f172a, #1e1f26);
+}
+
+/* === HEADER === */
+header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 1.2rem 2rem;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.back-button {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.back-button:hover {
+  color: var(--accent-hover);
+  transform: translateX(-3px);
+}
+
+/* === FORECAST SECTION === */
+.forecast-wrapper {
+  padding: 2rem;
+  text-align: center;
+}
+
+.forecast-wrapper h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  background: linear-gradient(to right, var(--accent), #90e0ef);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* === FORM === */
+form {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  color: var(--text-main);
+  font-size: 1rem;
+  outline: none;
+  width: 400px;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+button {
+  background: linear-gradient(to right, var(--accent), var(--accent-hover));
+  border: none;
+  border-radius: 10px;
+  color: white;
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* === FORECAST GRID === */
+.wrapper-data {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* === CARD === */
+.forecast-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 1.2rem;
+  width: 190px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transform: translateY(0);
+}
+
+.forecast-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.forecast-card strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  color: var(--accent-hover);
+}
+
+.forecast-icon {
+  margin-top: 0.5rem;
+  width: 80px;
+  height: 80px;
+  filter: drop-shadow(0 0 6px rgba(0, 180, 216, 0.4));
+}
+
+.forecast-card p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* === ERROR === */
+.error {
+  color: #ff4b5c;
+  font-weight: bold;
+  margin-top: 1rem;
+  animation: fadeIn 0.5s ease;
+}
+
+/* === FOOTER === */
+footer {
+  background: rgba(15, 23, 42, 0.8);
+  padding: 0.6rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  .forecast-card {
+    width: 150px;
+    padding: 1rem;
+  }
+
+  input {
+    width: 140px;
+  }
+
+  .forecast-wrapper h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
